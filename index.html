@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Air Ticketing System</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#0a6cff">
+</head>
+<body>
+<header class="topbar">
+  <h1>Air Ticketing System</h1>
+  <button id="installBtn" class="btn small" hidden>Add to Home</button>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Search Flights</h2>
+    <form id="searchForm" class="grid">
+      <label>From
+        <input id="from" list="cityList" placeholder="e.g. DLA" required>
+      </label>
+      <label>To
+        <input id="to" list="cityList" placeholder="e.g. NSI" required>
+      </label>
+      <label>Date
+        <input id="date" type="date" value="2025-08-25" required>
+      </label>
+      <label>Passengers
+        <input id="pax" type="number" min="1" value="1" required>
+      </label>
+      <label>Class
+        <select id="cabin">
+          <option value="">Any</option>
+          <option>Economy</option>
+          <option>Business</option>
+          <option>First</option>
+        </select>
+      </label>
+      <button class="btn" type="submit">Find Flights</button>
+    </form>
+    <datalist id="cityList"></datalist>
+  </section>
+
+  <section class="card" id="resultsCard" hidden>
+    <div class="card-head">
+      <h2>Available Flights</h2>
+      <div>
+        <label class="inline">Airline
+          <select id="airlineFilter"><option value="">All</option></select>
+        </label>
+        <label class="inline">Sort
+          <select id="sortBy">
+            <option value="price">Lowest price</option>
+            <option value="depart">Earliest depart</option>
+            <option value="duration">Shortest duration</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <ul id="results" class="list"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Your Bookings</h2>
+    <ul id="bookings" class="list"></ul>
+  </section>
+</main>
+
+<!-- Booking Sheet -->
+<dialog id="bookDialog">
+  <form id="bookForm" method="dialog">
+    <div class="sheet">
+      <header class="sheet-head">
+        <h3 id="sheetTitle">Book Flight</h3>
+        <button class="icon" id="closeSheet" type="button" aria-label="Close">✕</button>
+      </header>
+      <div class="sheet-body">
+        <div id="flightSummary"></div>
+
+        <div class="seat-wrap">
+          <h4>Select Seats</h4>
+          <div id="seatMap" class="seats"></div>
+          <small id="seatHint"></small>
+        </div>
+
+        <div class="grid">
+          <label>Passenger Full Name
+            <input id="passengerName" required placeholder="e.g. Lynar Claire">
+          </label>
+          <label>Phone/WhatsApp
+            <input id="passengerPhone" required placeholder="+237 ...">
+          </label>
+          <label>Email
+            <input id="passengerEmail" placeholder="you@example.com">
+          </label>
+        </div>
+      </div>
+      <footer class="sheet-foot">
+        <button class="btn ghost" type="button" id="cancelBook">Cancel</button>
+        <button class="btn" id="confirmBook" type="submit">Confirm Booking</button>
+      </footer>
+    </div>
+  </form>
+</dialog>
+
+<footer class="footer">
+  <small>Offline-ready • Demo data only • © 2025</small>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
